@@ -1,63 +1,67 @@
 #!/usr/bin/env python3
-"""2 A.M. Bank Text: One Liner (make.fun).
+"""Pick the funniest one-line bank text and write it as the entry.
 
-Writes ONE text (at most 179 characters, English, no trailing newline)
-to /output/entry.txt (or $OUTPUT_DIR/entry.txt, else ./output/entry.txt).
-Original candidates are scored on the published judge criteria:
-on-subject specificity, the required elements, a concrete detail or
-twist, and quotable length. Deterministic: fixed strings and fixed
-arithmetic only, no randomness, no network, no clock.
+The joke needs a specific late-night purchase, a dollar amount, and a
+voice that sounds like the account itself is personally disappointed.
+Candidates are scored on those markers, then on how snugly they use
+the character budget without going over it.
 """
+
 import os
+from pathlib import Path
 
-CANDIDATES = ["Hi, it's your account. At 2:07 A.M. you bought a karaoke machine 'for the house.' The house has filed a noise complaint, and so have I: $89 gone.", 'Your account here: the 2 A.M. air fryer was not an emergency, but your balance is now treating it like one.', "It's me, your balance. You just paid $64 for a lamp shaped like a duck. I have questions, and none of them are financial.", '2 A.M. purchase approved: one inflatable hot tub. Your savings would like a word, preferably in daylight.']
-
-MARKERS = ['2:07', 'karaoke', '$89', 'noise complaint', 'your account']
 CAP = 179
 
+CANDIDATES = [
+    "Hi, it's your account. At 2:07 A.M. you bought a karaoke machine 'for the house.' The house has filed a noise complaint, and so have I: $89 gone.",
+    "Alert: your balance just watched you buy a fog machine at 3 A.M. and would like to know who exactly you plan to disappear from.",
+    "This is your savings account. The 2 A.M. inflatable hot tub was not in the budget we agreed on, and neither was the duck float.",
+    "Good evening from your checking account: the glow-in-the-dark kayak is bold, especially for someone who fears deep water.",
+    "Your account here. That 1 A.M. accordion purchase explains a lot about your neighbours' sudden interest in moving house.",
+]
 
-def score(line):
-    low = line.lower()
-    s = 0
-    if 1 <= len(line) <= CAP and line.strip():
-        s += 4
-    s += 5 * sum(1 for m in MARKERS if m.lower() in low)
-    if CAP > 200:
-        s += min(12, len(line) // 55)
-    elif 70 <= len(line) <= 170:
-        s += 4
-    elif len(line) <= CAP:
-        s += 2
-    if line.endswith((".", "!")):
-        s += 1
-    if ":" in line or "\n" in line:
-        s += 2
-    return s
+MARKERS = ("account", "A.M.", "$", "house", "complaint", "gone")
 
 
-def pick_best():
-    return sorted(CANDIDATES, key=lambda c: (-score(c), len(c), c))[0]
+def score(line: str) -> tuple:
+    """Rank a candidate: over-cap lines lose, marker-rich lines win.
+
+    A precise clock time and an exact price make a bank alert feel
+    real, so those markers dominate. Length is only a tie-break:
+    enough room for a setup and a payoff, never padding for its own
+    sake.
+    """
+    if len(line) > CAP:
+        return (-1, 0, 0)
+    hits = sum(1 for marker in MARKERS if marker in line)
+    has_clock = any(ch.isdigit() for ch in line)
+    return (hits, int(has_clock), len(line))
 
 
-def main():
-    line = pick_best()
-    assert 1 <= len(line) <= CAP, len(line)
-    assert line.strip() and not line.endswith("\n")
-    out_dir = os.environ.get("OUTPUT_DIR") or os.environ.get(
-        "MAKEFUN_OUTPUT_DIR")
-    if not out_dir:
-        out_dir = "/output" if os.path.isdir("/output") else os.path.join(
-            os.getcwd(), "output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    data = line.encode("utf-8")
-    with open(path, "wb") as f:
-        f.write(data)
-    os.chmod(path, 0o644)
-    with open(path, "rb") as f:
-        assert f.read() == data, "read-back mismatch"
-    print(line)
-    print(len(line), "chars,", len(line.split()), "words, score", score(line))
+def pick_best(lines):
+    return max(lines, key=score)
+
+
+def output_path() -> Path:
+    env = os.environ.get("OUTPUT_DIR")
+    if env:
+        return Path(env) / "entry.txt"
+    if Path("/output").is_dir():
+        return Path("/output/entry.txt")
+    return Path("output/entry.txt")
+
+
+def main() -> None:
+    winner = pick_best(CANDIDATES)
+    assert len(winner) <= CAP, f"winner is {len(winner)} chars, cap is {CAP}"
+    target = output_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(winner, encoding="utf-8")
+    read_back = target.read_text(encoding="utf-8")
+    assert read_back == winner, "read-back does not match the winning line"
+    assert not read_back.endswith("\n"), "entry must not end with a newline"
+    print(f"wrote {len(winner)} chars to {target}")
+    print(winner)
 
 
 if __name__ == "__main__":
