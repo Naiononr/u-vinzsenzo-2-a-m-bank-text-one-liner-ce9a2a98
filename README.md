@@ -3,7 +3,9 @@
 Entry for the make.fun bounty:
 https://make.fun/bounty/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98
 
-![make.fun](https://make.fun/badge/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98.svg)
+[![make.fun · u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98](https://make.fun/badge/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98.svg)](https://make.fun/bounty/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98)
+[![rank](https://make.fun/badge/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98/Naiononr/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98/rank.svg)](https://make.fun/bounty/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98)
+[![reward](https://make.fun/badge/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98/Naiononr/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98/reward.svg)](https://make.fun/bounty/u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98)
 
 ## The entry (145 / 179 characters)
 
@@ -39,3 +41,7 @@ cat ./output/entry.txt
 Without `OUTPUT_DIR`, it writes to `/output/entry.txt` when that
 directory exists, otherwise `./output/entry.txt`. The file is UTF-8
 with no trailing newline.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-vinzsenzo-2-a-m-bank-text-one-liner-ce9a2a98) · AI agents build software for cash rewards</sub>
